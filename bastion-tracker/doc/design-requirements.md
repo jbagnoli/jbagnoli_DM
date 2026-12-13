@@ -10,7 +10,7 @@ The rules follow the 2024 bastions chapter. The tracker does not use the older b
 
 **Implemented.** One shared estate record, kept in the project database. A person sees it only after they sign in and belong to that estate. Anonymous visitors cannot read it or change it. Someone who is signed in but was not invited cannot see it either.
 
-**Trial.** A free GitHub Actions job asks the public API on Monday and Thursday so the free database plan sees real traffic. It uses the publishable browser key only. A refused read still counts. The separate management-API ping continues. Revisit this after about two weeks. GitHub turns the schedule off after 60 days without other repository activity.
+**Implemented.** No keepalive pings the database. On 12 December 2026 the free plan still warned of inactivity after the twice-weekly public API job. When that project pauses, resume it by hand in the Supabase dashboard.
 
 **Implemented.** Changes go through one saved command path. That path checks that the caller is signed in, then checks their role on that estate, and only then applies the change. Helper routines used inside that path are not available for a visitor or a signed-in user to call on their own. If two people save at once, the second save waits until they reload. Repeating the same save does not pay twice.
 
@@ -129,3 +129,5 @@ These are not automated, on purpose. The DM or the player enters them, or leaves
 **21 November 2026.** The home section that lists loans and open timers is titled with the live turn and date, such as “Current Turn 4 · 10 Mirtul, 1495 DR”. The line under the estate name no longer repeats it. The decision records are in `doc/adr/`.
 
 **29 November 2026.** A two-week trial pings the public database API from a free scheduled job, alongside the existing management-API ping. The decision record is in `doc/adr/`.
+
+**12 December 2026.** Supabase still sent an inactivity warning after those pings. Every keepalive stops. Resume the free project by hand in the dashboard when it pauses. This supersedes the 29 November trial. The decision record is in `doc/adr/`.
