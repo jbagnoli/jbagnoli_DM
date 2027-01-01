@@ -6,6 +6,8 @@ Links are relative, so the files work locally and under the GitHub Pages project
 
 These files do not turn Pages on, and they do not change who can see the repository.
 
+The history of the `jbagnoli.github.io` host flag is in [docs/github-pages-flag-history.md](docs/github-pages-flag-history.md).
+
 ## Publish with GitHub Pages
 
 After this change is on `main`:
